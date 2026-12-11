@@ -30,8 +30,8 @@ A lightweight, open-source toolkit that enables Claude to search Twitter efficie
 
 1. **Clone this repository**:
    ```bash
-   git clone https://github.com/0xGval/twitter-X-mcp-server
-   cd twitter-X-mcp-tools
+   git clone https://github.com/zbikowski88/twitter-X-mcp-server
+   cd twitter-X-mcp-server
    ```
 
 2. **Install dependencies**:
@@ -40,8 +40,8 @@ A lightweight, open-source toolkit that enables Claude to search Twitter efficie
    ```
 
 3. **Create your configuration**:
-   - Copy `mcp.json.example` to `mcp.json` in your Claude Desktop directory
-   - Edit `mcp.json` to include your RapidAPI key and correct file paths
+   - Copy the `x-tools` entry from `mcp.json.example` into Claude Desktop's `claude_desktop_config.json` (merge it into the existing `mcpServers` object if the file already has one)
+   - Replace the path with the absolute path to `main.js` and add your own RapidAPI key
 
    ```json
    {
@@ -58,9 +58,10 @@ A lightweight, open-source toolkit that enables Claude to search Twitter efficie
    ```
 
 4. **Configure Claude for Desktop**:
-   - On Windows: Place your `mcp.json` file in `%APPDATA%\Claude\`
-   - On macOS: Place your `mcp.json` file in `~/Library/Application Support/Claude/`
-   - Copy `claude-rules.md` and `knowledge/TwitterSearchSyntaxGuide.txt` to your Claude knowledge base directory
+   - On Windows: the file is `%APPDATA%\Claude\claude_desktop_config.json`
+   - On macOS: the file is `~/Library/Application Support/Claude/claude_desktop_config.json`
+   - You can also open it from Claude Desktop under Settings > Developer > Edit Config
+   - Copy `rules/claude-rules.md` and `knowledge/TwitterSearchSyntaxGuide.txt` to your Claude knowledge base directory
    - Restart Claude Desktop for the changes to take effect
 
 ## Available Tools
@@ -131,7 +132,7 @@ This tool includes several important files that must be properly set up:
 
 - **main.js**: The main application file
 - **tools/twitter.js**: The Twitter search implementation
-- **claude-rules.md**: Instructions for Claude to display search results appropriately
+- **rules/claude-rules.md**: Instructions for Claude to display search results appropriately
 - **knowledge/TwitterSearchSyntaxGuide.txt**: Reference guide for Twitter search syntax
 
 Make sure all these files are placed in the correct locations in your Claude setup.
@@ -164,11 +165,11 @@ The tool supports all standard Twitter search operators, which Claude can apply 
 
 Common issues:
 
-- **API Key Not Found**: Ensure your RapidAPI key is correctly set in `mcp.json`
+- **API Key Not Found**: Ensure your RapidAPI key is correctly set in `claude_desktop_config.json`
 - **Path Errors**: Make sure you're using full absolute paths with proper escaping in Windows (`\\`)
 - **No Results**: Check that your search query is valid and not too restrictive
-- **Claude Behavior Issues**: Make sure you have the latest version of `claude-rules.md` that includes the flexible output instructions
-- **Missing Files**: Verify that `claude-rules.md` and `TwitterSearchSyntaxGuide.txt` are properly added to your Claude rules and knowledge base
+- **Claude Behavior Issues**: Make sure you have the latest version of `rules/claude-rules.md` that includes the flexible output instructions
+- **Missing Files**: Verify that `rules/claude-rules.md` and `knowledge/TwitterSearchSyntaxGuide.txt` are properly added to your Claude rules and knowledge base
 
 ## Development
 
