@@ -64,6 +64,24 @@ A lightweight, open-source toolkit that enables Claude to search Twitter efficie
    - Copy `rules/claude-rules.md` and `knowledge/TwitterSearchSyntaxGuide.txt` to your Claude knowledge base directory
    - Restart Claude Desktop for the changes to take effect
 
+## Use it from Claude on your phone (remote server)
+
+Claude Desktop runs this server on your computer. To use it from the Claude mobile app or claude.ai instead, host it online and add it as a custom connector. This repo includes a `render.yaml` for [Render](https://render.com)'s free plan, and every step works from a phone browser.
+
+1. **Get your own RapidAPI key** (see [RapidAPI Key Setup](#rapidapi-key-setup)).
+2. **Deploy to Render**: sign in to [dashboard.render.com](https://dashboard.render.com) with GitHub, tap **New** > **Blueprint**, pick this repository, and paste your RapidAPI key when Render asks for `RAPIDAPI_KEY`. Tap **Deploy Blueprint**.
+3. **Copy your secret**: open the `x-tools-mcp` service > **Environment**, and copy the value of `MCP_SECRET` (Render generated it).
+4. **Build your connector URL**: your service address (shown at the top of the service page) + `/mcp/` + the secret, for example `https://x-tools-mcp-abcd.onrender.com/mcp/YOUR_MCP_SECRET`. Treat this URL like a password: anyone who has it can use your RapidAPI quota.
+5. **Add it to Claude**: on [claude.ai](https://claude.ai) open **Customize** > **Connectors** > **Add custom connector**, name it `X Tools`, paste the URL, leave the OAuth fields empty, and tap **Add**. It then shows up in the mobile app too.
+6. **Try it**: in a chat, ask "Search X for the latest tweets about AI".
+
+Notes:
+
+- On Render's free plan the server sleeps after 15 minutes without use, so the first search after a break can take up to a minute. If Claude reports the connector as unreachable, try again a moment later.
+- If your account's connector dialog has a **Request headers** section, you can instead use the URL without the secret (`https://.../mcp`) and add the header `Authorization` with the value `Bearer YOUR_MCP_SECRET`.
+- To change the secret, edit `MCP_SECRET` in Render, then remove the connector in Claude and add it again with the new URL.
+- To run the HTTP mode yourself elsewhere: set `RAPIDAPI_KEY`, `MCP_SECRET` (16+ random characters) and optionally `PORT`, then run `npm run start:http`.
+
 ## Available Tools
 
 ### Twitter Search
