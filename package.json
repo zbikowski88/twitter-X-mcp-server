@@ -1,11 +1,12 @@
 {
   "name": "twitter-x-mcp-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "X Tools for Claude MCP: A lightweight toolkit enabling Claude AI to search Twitter with natural language and display unanalyzed results.",
   "main": "main.js",
   "type": "module",
   "scripts": {
-    "start": "node main.js"
+    "start": "node main.js",
+    "start:http": "node main.js --http"
   },
   "repository": {
     "type": "git",
@@ -29,5 +30,8 @@
     "axios": "^1.8.3",
     "dotenv": "^16.4.7",
     "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
