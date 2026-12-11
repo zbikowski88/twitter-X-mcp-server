@@ -21,7 +21,7 @@ A lightweight, open-source toolkit that enables Claude to search Twitter efficie
 
 ### RapidAPI Key Setup
 
-1. Visit [The Old Bird API on RapidAPI](https://rapidapi.com/omarmhaimdat/api/twitter154)
+1. Visit [The Old Bird API on RapidAPI](https://rapidapi.com/datahungrybeast/api/twitter154) (if that link moves again, search RapidAPI for "twitter154")
 2. Sign up for a RapidAPI account if you don't have one
 3. Subscribe to the API (there is a free tier available)
 4. Once subscribed, copy your RapidAPI key from your dashboard
