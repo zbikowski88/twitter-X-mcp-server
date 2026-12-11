@@ -1,0 +1,15 @@
+# Render Blueprint: deploys the remote (HTTP) MCP server on Render's free plan.
+# In Render: New > Blueprint, pick this repository, and enter your RAPIDAPI_KEY when asked.
+services:
+  - type: web
+    name: x-tools-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start:http
+    healthCheckPath: /healthz
+    envVars:
+      - key: RAPIDAPI_KEY
+        sync: false        # Render asks you for this value; it is never stored in the repo
+      - key: MCP_SECRET
+        generateValue: true # Render makes a random secret; it goes in your connector URL

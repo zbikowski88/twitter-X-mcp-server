@@ -1,8 +1,7 @@
 import { z } from "zod";
 import axios from "axios";
 
-// RapidAPI configuration
-const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY;
+// RapidAPI configuration (the key is read when a search runs, after .env is loaded)
 const RAPIDAPI_HOST = "twitter154.p.rapidapi.com";
 
 /**
@@ -13,6 +12,7 @@ export function registerTwitterTools(server) {
   // Create a reusable search function
   const performTwitterSearch = async (query, section, limit) => {
     // Check for API key
+    const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY;
     if (!RAPIDAPI_KEY) {
       throw new Error("RAPIDAPI_KEY environment variable is not set");
     }
@@ -71,10 +71,14 @@ export function registerTwitterTools(server) {
 
   // Add Twitter search tool
   server.tool("searchTwitter",
+    "Search X (Twitter) for tweets. Accepts plain keywords or X advanced search operators " +
+    "such as from:user, to:user, since:YYYY-MM-DD, until:YYYY-MM-DD, min_faves:n, " +
+    "min_retweets:n, filter:media, filter:links and -filter:retweets. Show the returned tweets " +
+    "as they are unless the user asks for analysis.",
     { 
       query: z.string().min(1, "Search query is required"),
       section: z.enum(["latest", "top"]).optional().default("latest"),
-      limit: z.number().int().positive().optional().default(20)
+      limit: z.number().int().positive().max(100).optional().default(20)
     },
     async ({ query, section, limit }) => {
       try {
@@ -89,7 +93,8 @@ export function registerTwitterTools(server) {
           }]
         };
       } catch (error) {
-        console.error('Error searching Twitter:', error);
+        // Log only the message: the full error object includes the request headers, API key included
+        console.error('Error searching Twitter:', error.message);
         return {
           content: [{ 
             type: "text", 
